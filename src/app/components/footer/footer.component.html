@@ -1,0 +1,49 @@
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Left section: Copyright -->
+    <div class="footer-left">
+      <p class="copyright">
+        &copy; {{ currentYear }} aziz kateb. All rights reserved.
+      </p>
+    </div>
+
+    <!-- Center section: Social links -->
+    <div class="footer-center">
+      <div class="social-links">
+        <a 
+          *ngFor="let link of socialLinks" 
+          [href]="link.url" 
+          class="social-link"
+          [attr.aria-label]="link.name"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <i [class]="'fab fa-' + link.icon" class="social-icon"></i>
+          <span class="sr-only">{{ link.name }}</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right section: Back to top -->
+    <div class="footer-right">
+      <button 
+        class="back-to-top" 
+        (click)="scrollToTop()"
+        aria-label="Scroll to top"
+      >
+        <i class="fas fa-chevron-up"></i>
+        <span class="back-to-top-text">Back to Top</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Optional: Additional links or info -->
+  <div class="footer-bottom">
+    <div class="footer-links">
+      <a href="https://en.wikipedia.org/wiki/Privacy_policy" class="footer-link">Privacy Policy</a>
+      <a href="https://www.merriam-webster.com/dictionary/terms%20of%20service" class="footer-link">Terms of Service</a>
+      <a href="https://automattic.com/cookies/" class="footer-link">Cookie Policy</a>
+      <a href="#contact" class="footer-link">Contact Us</a>
+    </div>
+  </div>
+</footer>

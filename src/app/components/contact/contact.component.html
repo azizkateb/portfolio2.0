@@ -1,0 +1,227 @@
+<section #contactSection class="contact-section" id="contact">
+  <div class="container">
+    <!-- Configuration Warning (Simple Version) -->
+
+    
+    <div class="section-header" [class.visible]="formVisible">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-subtitle">Have a project in mind? Let's work together!</p>
+    </div>
+    
+    <div class="contact-content">
+      <!-- Left Column: Contact Form -->
+      <div class="form-wrapper" [class.visible]="formVisible">
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form">
+          
+          <!-- Name Field -->
+          <div class="form-group">
+            <label for="name" class="form-label">
+              <span class="label-text">Your Name</span>
+              <span class="required">*</span>
+            </label>
+            <div class="input-wrapper">
+              <input 
+                type="text" 
+                id="name" 
+                formControlName="name" 
+                class="form-input"
+                [class.invalid]="name?.invalid && name?.touched"
+                placeholder="Enter your full name"
+              >
+              <i class="icon-user"></i>
+            </div>
+            <div class="error-message" *ngIf="name?.invalid && name?.touched">
+              <i class="icon-error"></i>
+              <span *ngIf="name?.errors?.['required']">Name is required</span>
+              <span *ngIf="name?.errors?.['minlength']">Minimum 2 characters</span>
+            </div>
+          </div>
+          
+          <!-- Email Field -->
+          <div class="form-group">
+            <label for="email" class="form-label">
+              <span class="label-text">Email Address</span>
+              <span class="required">*</span>
+            </label>
+            <div class="input-wrapper">
+              <input 
+                type="email" 
+                id="email" 
+                formControlName="email" 
+                class="form-input"
+                [class.invalid]="email?.invalid && email?.touched"
+                placeholder="Enter your email address"
+              >
+              <i class="icon-email"></i>
+            </div>
+            <div class="error-message" *ngIf="email?.invalid && email?.touched">
+              <i class="icon-error"></i>
+              <span *ngIf="email?.errors?.['required']">Email is required</span>
+              <span *ngIf="email?.errors?.['email']">Enter a valid email</span>
+            </div>
+          </div>
+          
+          <!-- Message Field -->
+          <div class="form-group">
+            <label for="message" class="form-label">
+              <span class="label-text">Your Message</span>
+              <span class="required">*</span>
+            </label>
+            <div class="input-wrapper">
+              <textarea 
+                id="message" 
+                formControlName="message" 
+                class="form-textarea"
+                [class.invalid]="message?.invalid && message?.touched"
+                placeholder="Tell me about your project..."
+                rows="4"
+              ></textarea>
+              <i class="icon-message"></i>
+            </div>
+            <div class="error-message" *ngIf="message?.invalid && message?.touched">
+              <i class="icon-error"></i>
+              <span *ngIf="message?.errors?.['required']">Message is required</span>
+              <span *ngIf="message?.errors?.['minlength']">Minimum 10 characters</span>
+            </div>
+          </div>
+          
+          <!-- Submit Button -->
+          <button 
+            type="submit" 
+            class="submit-btn"
+            [disabled]="isSubmitting || contactForm.invalid"
+            [class.loading]="isSubmitting"
+          >
+            <span class="btn-content">
+              <span class="btn-text" style="color: green;">
+                {{ isSubmitting ? 'Sending...' : 'Send Message' }}
+              </span>
+              <span class="btn-icon">
+                <i class="icon-send"></i>
+              </span>
+            </span>
+            <span class="btn-loader" *ngIf="isSubmitting"></span>
+          </button>
+          
+          <!-- Success Message -->
+          <div class="success-message" *ngIf="submitSuccess">
+            <i class="icon-success"></i>
+            <div class="message-content">
+              <h4>Message Sent!</h4>
+              <p>Thank you! I'll get back to you within 24 hours.</p>
+            </div>
+          </div>
+          
+          <!-- Error Message -->
+          <div class="error-message-box" *ngIf="submitError">
+            <i class="icon-error"></i>
+            <div class="message-content">
+              <h4>Failed to Send</h4>
+              <p>{{ errorMessage || 'Please try again or contact me directly.' }}</p>
+              <button class="fallback-btn" (click)="sendViaMailClient()">
+                <i class="icon-mail"></i>
+                Use Email Instead
+              </button>
+            </div>
+          </div>
+          
+        </form>
+      </div>
+      
+      <!-- Right Column: Contact Info & Social -->
+      <div class="info-wrapper" [class.visible]="socialVisible">
+        <!-- Contact Info -->
+        <div class="contact-info-card">
+          <div class="card-header">
+            <i class="icon-contact"></i>
+            <h3>Contact Information</h3>
+          </div>
+          <div class="info-list">
+            <div class="info-item">
+              <i class="icon-location"></i>
+              <div class="info-content">
+                <span class="info-label">Location</span>
+                <span class="info-value">Gafsa, Tunisia</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <i class="icon-email"></i>
+              <div class="info-content">
+                <span class="info-label">Email</span>
+                <a href="mailto:your-email@gmail.com" class="info-value">azizlove657&#64;gmail.com</a>
+              </div>
+            </div>
+            <div class="info-item">
+              <i class="icon-phone"></i>
+              <div class="info-content">
+                <span class="info-label">Phone</span>
+                <span class="info-value">+216 25285181</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <i class="icon-availability"></i>
+              <div class="info-content">
+                <span class="info-label">Availability</span>
+                <span class="info-value available">Available for work</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Social Links -->
+        <div class="social-section">
+          <h3 class="social-title">Follow Me</h3>
+          <p class="social-subtitle">Connect on social media</p>
+          
+          <div class="social-grid">
+            <a href="https://github.com/azizkateb" target="_blank" class="social-link github">
+              <div class="social-icon">
+                <i class="icon-github"></i>
+              </div>
+              <div class="social-info">
+                <span class="social-name">GitHub</span>
+                <span class="social-handle">&#64;azizkateb</span>
+              </div>
+            </a>
+            
+            <a href="https://www.facebook.com/aziz.kateb.33" target="_blank" class="social-link facebook">
+              <div class="social-icon">
+                <i class="icon-facebook"></i>
+              </div>
+              <div class="social-info">
+                <span class="social-name">Facebook</span>
+                <span class="social-handle">&#64;azizkateb</span>
+              </div>
+            </a>
+            
+            <a href="https://www.instagram.com/aziz.kateb.338/" target="_blank" class="social-link instagram">
+              <div class="social-icon">
+                <i class="icon-instagram"></i>
+              </div>
+              <div class="social-info">
+                <span class="social-name">Instagram</span>
+                <span class="social-handle">&#64;azizkateb</span>
+              </div>
+            </a>
+            
+            <a href="https://wa.me/+21625285181" target="_blank" class="social-link whatsapp">
+              <div class="social-icon">
+                <i class="icon-whatsapp"></i>
+              </div>
+              <div class="social-info">
+                <span class="social-name">WhatsApp</span>
+                <span class="social-handle">+216 25285181</span>
+              </div>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Quick Note -->
+        <div class="quick-note">
+          <i class="icon-note"></i>
+          <p>Response time is usually within 24 hours for all inquiries.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

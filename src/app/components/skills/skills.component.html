@@ -1,0 +1,294 @@
+<section id="skills" class="skills">
+  <div class="container">
+    <!-- Timeline Section -->
+    <div class="timeline-section">
+      <div class="section-header">
+        <span class="section-subtitle">My Journey</span>
+        <h2 class="section-title">Development Timeline</h2>
+        <p class="section-description">
+          A visual journey of my progression from beginner to expert developer
+        </p>
+      </div>
+
+      <div class="timeline-container">
+        <!-- Particle effects for visual enhancement -->
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        
+        <div class="timeline">
+          <div *ngFor="let item of timelineData; let i = index" class="timeline-item">
+            <!-- Timeline Node -->
+            <div class="timeline-node" [style.border-color]="item.color" [style.box-shadow]="'0 0 20px ' + item.color + '40'">
+              <span class="timeline-icon">{{item.icon}}</span>
+              <span class="timeline-year">{{item.year}}</span>
+            </div>
+            
+            <!-- Timeline Content -->
+            <div class="timeline-content">
+              <h3 class="timeline-title">{{item.title}}</h3>
+              <p class="timeline-description">{{item.description}}</p>
+              <div class="timeline-progress">
+                <div class="progress-bar">
+                  <div class="progress-fill" [style.background]="item.color" [style.width.%]="0"></div>
+                </div>
+                <span class="progress-text">Milestone {{i + 1}} of {{timelineData.length}}</span>
+              </div>
+            </div>
+
+            <!-- Connector line between nodes -->
+            <div *ngIf="i !== timelineData.length - 1" class="timeline-connector" 
+                 [style.background]="'linear-gradient(to bottom, ' + item.color + ', ' + (timelineData[i + 1] ? timelineData[i + 1].color : item.color) + ')'"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Technical Skills Section -->
+    <div class="technical-skills">
+      <div class="section-header">
+        <span class="section-subtitle">Technical Mastery</span>
+        <h2 class="section-title">Core Technologies</h2>
+        <p class="section-description">
+          Proficiency in modern web development technologies and frameworks
+        </p>
+      </div>
+
+      <div class="skills-grid">
+        <div *ngFor="let skill of technicalSkills" class="skill-card">
+          <div class="skill-header">
+            <div class="skill-info">
+              <span class="skill-icon">{{skill.icon}}</span>
+              <div>
+                <span class="skill-name">{{skill.name}}</span>
+                <div class="skill-category">Frontend Development</div>
+              </div>
+            </div>
+            <span class="skill-percent">{{skill.level}}%</span>
+          </div>
+          
+          <div class="skill-bar-container">
+            <div class="skill-bar">
+              <div 
+                class="skill-progress" 
+                [style.width.%]="skill.level"
+                [style.background]="skill.color">
+                <div class="progress-glow"></div>
+              </div>
+            </div>
+            
+            <div class="skill-details">
+              <div class="skill-level">
+                <span class="level-indicator" [style.background]="skill.color"></span>
+                <span class="level-text">
+                  <span *ngIf="skill.level >= 90">Expert</span>
+                  <span *ngIf="skill.level >= 80 && skill.level < 90">Advanced</span>
+                  <span *ngIf="skill.level >= 70 && skill.level < 80">Intermediate</span>
+                  <span *ngIf="skill.level < 70 && skill.level>30">Learning</span>
+                  <span *ngIf="skill.level < 30">beginner</span>
+                </span>
+              </div>
+              
+              <div class="skill-animation">
+                <div class="pulse-dots">
+                  <div class="pulse-dot" [style.background]="skill.color"></div>
+                  <div class="pulse-dot" [style.background]="skill.color"></div>
+                  <div class="pulse-dot" [style.background]="skill.color"></div>
+                </div>
+                <span class="animation-text">Skill Level {{skill.level}}%</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="skill-stats">
+            <div class="stat">
+              <span class="stat-value">+{{skill.yearr}}</span>
+              <span class="stat-label">Years Experience</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">+{{skill.projets}}</span>
+              <span class="stat-label">Projects</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">{{skill.level}}</span>
+              <span class="stat-label">Proficiency</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Other Skills Section -->
+    <div class="other-skills">
+      <div class="section-header">
+        <span class="section-subtitle">Additional Expertise</span>
+        <h2 class="section-title">Supporting Skills</h2>
+        <p class="section-description">
+          Essential skills for modern development workflow and collaboration
+        </p>
+      </div>
+
+      <div class="skills-tags-container">
+        <div *ngFor="let skill of otherSkills" class="skill-tag-card">
+          <div class="tag-header">
+            <span class="tag-icon">{{skill.icon}}</span>
+            <div>
+              <h3 class="tag-title">{{skill.name}}</h3>
+              <div class="tag-category">Development Tool</div>
+            </div>
+          </div>
+          
+          <div class="tag-rating">
+            <div class="stars-container">
+              <span class="stars">{{getStars(skill.level)}}</span>
+              <span class="rating-value">{{skill.level / 20 | number:'1.1-1'}}/5</span>
+            </div>
+            <span class="rating-text">{{skill.level}}% proficiency</span>
+          </div>
+          
+          <div class="tag-meter">
+            <div class="meter-fill" [style.width.%]="skill.level">
+              <div class="meter-glow"></div>
+            </div>
+            <div class="meter-ticks">
+              <span *ngFor="let tick of [0, 25, 50, 75, 100]" 
+                    class="meter-tick" 
+                    [style.left.%]="tick"></span>
+            </div>
+          </div>
+          
+          <div class="tag-progress">
+            <div class="progress-indicator" [style.left.%]="skill.level">
+              <div class="indicator-dot" [style.background]="'var(--accent-color)'"></div>
+              <span class="indicator-value">{{skill.level}}%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills Summary -->
+    <div class="skills-summary">
+      <div class="summary-card">
+        <div class="summary-icon-wrapper">
+          <span class="summary-icon">👩🏻‍💻📓✍🏻💡</span>
+          <div class="icon-glow"></div>
+        </div>
+        <h3 class="summary-title">Continuous Learning</h3>
+        <p class="summary-text">Always updating my skills with the latest technologies and best practices in web development.</p>
+        <div class="summary-stats">
+          <div class="summary-stat">
+            <span class="stat-number">100+</span>
+            <span class="stat-label">Courses Completed</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="summary-card">
+        <div class="summary-icon-wrapper">
+          <span class="summary-icon">🤔🎯🤔</span>
+          <div class="icon-glow"></div>
+        </div>
+        <h3 class="summary-title">Problem Solving</h3>
+        <p class="summary-text">Expert at breaking down complex problems into manageable solutions with efficient algorithms.</p>
+        <div class="summary-stats">
+          <div class="summary-stat">
+            <span class="stat-number">300+</span>
+            <span class="stat-label">Problems Solved</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="summary-card">
+        <div class="summary-icon-wrapper">
+          <span class="summary-icon">⚡🚀⚡</span>
+          <div class="icon-glow"></div>
+        </div>
+        <h3 class="summary-title">Fast Adaptation</h3>
+        <p class="summary-text">Quick to learn and adapt to new frameworks, libraries, and development environments.</p>
+        <div class="summary-stats">
+          <div class="summary-stat">
+            <span class="stat-number">20+</span>
+            <span class="stat-label">Technologies Mastered</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills Visualization -->
+    <div class="skills-visualization">
+      <div class="section-header">
+        <span class="section-subtitle">Skill Distribution</span>
+        <h2 class="section-title">Expertise Overview</h2>
+      </div>
+      
+      <div class="visualization-container">
+        <div class="visualization-radar">
+          <div class="radar-grid">
+            <div class="grid-circle"></div>
+            <div class="grid-circle"></div>
+            <div class="grid-circle"></div>
+            <div class="grid-circle"></div>
+            <div class="grid-circle"></div>
+          </div>
+          
+          <div class="radar-points">
+            <div *ngFor="let skill of technicalSkills.slice(0, 8); let i = index" 
+                 class="radar-point" 
+                 [style]="{
+                   '--skill-level': skill.level / 100,
+                   '--index': i
+                 }">
+              <div class="point-label">{{skill.name}}</div>
+            </div>
+          </div>
+          
+          <div class="radar-fill"></div>
+        </div>
+        
+        <div class="visualization-legend">
+          <h3>Skill Categories</h3>
+          <div class="legend-items">
+            <div class="legend-item">
+              <span class="legend-color" style="background: var(--primary-color)"></span>
+              <span>Frontend (90%)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background: var(--secondary-color)"></span>
+              <span>Animation (85%)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background: var(--accent-color)"></span>
+              <span>Tools (80%)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background: #ec4899"></span>
+              <span>Backend (75%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="skills-cta">
+      <div class="cta-content">
+        <h2>Ready to Bring Your Ideas to Life?</h2>
+        <p>With expertise in modern web technologies and a passion for creating exceptional user experiences, I can help turn your vision into reality.</p>
+        <div class="cta-buttons">
+          <button class="btn btn-primary" (click)="scrollToSection('contact')">
+            <span>Start a Project</span>
+            <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24">
+              <path fill="currentColor" d="M5 13h11.17l-4.88 4.88c-.39.39-.39 1.03 0 1.42c.39.39 1.02.39 1.41 0l6.59-6.59c.39-.39.39-1.02 0-1.41l-6.58-6.6c-.39-.39-1.02-.39-1.41 0c-.39.39-.39 1.02 0 1.41L16.17 11H5c-.55 0-1 .45-1 1s.45 1 1 1z"/>
+            </svg>
+          </button>
+          <button class="btn btn-secondary" (click)="scrollToSection('projects')">
+            <span>View My Work</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
